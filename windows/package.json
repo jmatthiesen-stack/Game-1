@@ -1,0 +1,16 @@
+{
+  "name": "story-teil-1-aufwachen-windows",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows-Build von Story Teil 1: Aufwachen",
+  "scripts": { "dist": "electron-builder --win zip --x64" },
+  "devDependencies": { "electron": "33.4.11", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "de.story.teil1.aufwachen",
+    "productName": "Story Teil 1 - Aufwachen",
+    "directories": { "app": "app", "output": "dist" },
+    "files": ["**/*"],
+    "asar": true,
+    "win": { "target": ["zip"], "artifactName": "StoryTeil1-${version}-win-${arch}.${ext}" }
+  }
+}
