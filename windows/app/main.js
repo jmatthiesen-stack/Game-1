@@ -70,7 +70,7 @@ function startGame() {
   game = new BrowserWindow({
     width: 1280, height: 720, title: 'Story Teil 1: Aufwachen',
     backgroundColor: '#000000', show: false,
-    webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: false }
+    webPreferences: { preload: path.join(__dirname, 'game-preload.js'), contextIsolation: true, sandbox: true, backgroundThrottling: false }
   });
   game.once('ready-to-show', () => game.show());
   game.webContents.on('will-navigate', e => e.preventDefault());
@@ -98,6 +98,7 @@ function createLauncher() {
 
 ipcMain.on('check-update', () => runCheck());
 ipcMain.on('start-game', () => startGame());
+ipcMain.on('quit-game', () => app.quit());
 
 app.whenReady().then(() => createLauncher());
 app.on('window-all-closed', () => app.quit());
